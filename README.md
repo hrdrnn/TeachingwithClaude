@@ -23,15 +23,39 @@ A collection of Excel-based automation tools for teacher administrative workflow
 
 ## Installation
 
-1. Click **Code → Download ZIP** on this page, then extract the folder.  
-   *Or*, if you have Git installed:
-   ```
-   git clone https://github.com/YOUR_USERNAME/TeachingwithClaude.git
-   ```
+**Git is not required.** Download everything as a ZIP directly from GitHub — no extra software needed.
 
-2. Open the tool you want to use (see individual setup guides below).
+### Option 1 — Download ZIP (recommended)
 
-3. **Enable macros** when prompted by Excel — all automation runs through VBA macros.
+1. On this page, click the green **Code** button near the top-right of the file list.
+2. Click **Download ZIP**.
+3. Once the download finishes, right-click the ZIP file → **Extract All…** → choose a destination folder (e.g. `C:\TeachingTools\`).
+4. Open the tool folder you want to use (see the individual guides below).
+
+> The green **Code** button looks like this:
+> ```
+> [ <> Code ▼ ]   ← click this, then "Download ZIP"
+> ```
+
+### Option 2 — PowerShell one-liner (no Git, no browser needed)
+
+Open **PowerShell** (search "PowerShell" in the Start menu) and paste this command:
+
+```powershell
+Invoke-WebRequest -Uri "https://github.com/hrdrnn/TeachingwithClaude/archive/refs/heads/main.zip" -OutFile "$env:USERPROFILE\Downloads\TeachingwithClaude.zip"; Expand-Archive -Path "$env:USERPROFILE\Downloads\TeachingwithClaude.zip" -DestinationPath "$env:USERPROFILE\Downloads\TeachingwithClaude"
+```
+
+This downloads and extracts the tools to `Downloads\TeachingwithClaude` automatically.
+
+### Option 3 — Git clone (only if Git is already installed)
+
+```
+git clone https://github.com/hrdrnn/TeachingwithClaude.git
+```
+
+---
+
+After downloading, open the tool you want to use and **enable macros** when prompted by Excel — all automation runs through VBA macros.
 
 ---
 
