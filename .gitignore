@@ -1,0 +1,25 @@
+# Excel temporary and lock files
+~$*.xlsx
+~$*.xlsm
+~$*.xls
+~$*.xlsb
+~$*.docx
+~$*.doc
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Claude Code local settings (contains machine-specific paths)
+.claude/settings.local.json

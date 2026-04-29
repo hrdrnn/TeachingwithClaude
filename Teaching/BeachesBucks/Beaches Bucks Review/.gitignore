@@ -1,0 +1,14 @@
+# CSV exports (may contain student data)
+*.csv
+
+# Drop folders
+CSVs/
+Archive/
+
+# Excel temp files
+~$*.xls*
+*.xlk
+
+# Windows
+Thumbs.db
+desktop.ini

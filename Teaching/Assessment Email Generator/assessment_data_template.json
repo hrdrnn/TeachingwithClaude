@@ -1,0 +1,29 @@
+{
+  "_instructions": {
+    "classCode": "Class code as it appears on the roll, e.g. 12ENG, 9ENG, 10EEN",
+    "yearLevel": "e.g. Year 12, Year 9, Year 10",
+    "subject": "e.g. English, English Extension, Essential English — defaults to 'English' if omitted",
+    "term": "e.g. Term 1, Term 2, Term 3, Term 4 — leave empty if not applicable",
+    "topicDescription": "IMPORTANT: must start naturally after 'your student will be learning...' — e.g. 'to write short stories on the topic of crime' or 'about how narratives convey a moral message using language features'",
+    "unitFocus": "Full paragraph describing what students have been focused on this unit/term — used in Email 2",
+    "assessmentType": "Short name of the assessment, e.g. 'Comparative Essay', 'Spoken Presentation', 'Letter Writing Task' — used in Email 3",
+    "assessmentDescription": "Full paragraph describing what students will do for their assessment, including format, length, and conditions",
+    "draftDue": "e.g. 'at the end of Week 6', 'Thursday 19/02/26', 'the first lesson of Week 7'",
+    "finalDue": "e.g. 'at the end of Week 7', 'Thursday 26/02/26', 'the first lesson of Week 8'",
+    "checkpoints": "Array of drafting checkpoint strings — leave empty [] if no checkpoints, e.g. ['Week 1: Planning and research', 'Week 2: Introduction and Paragraph 1']",
+    "additionalDueDates": "Array of any extra due dates beyond Draft and Final — e.g. ['Presentations will be completed in Week 7'] — leave empty [] if none"
+  },
+
+  "classCode": "",
+  "yearLevel": "",
+  "subject": "English",
+  "term": "",
+  "topicDescription": "",
+  "unitFocus": "",
+  "assessmentType": "",
+  "assessmentDescription": "",
+  "draftDue": "",
+  "finalDue": "",
+  "checkpoints": [],
+  "additionalDueDates": []
+}
