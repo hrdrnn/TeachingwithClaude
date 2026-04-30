@@ -720,6 +720,19 @@ Private Function CreateOutlookDrafts(ByVal flagged As Variant, ByVal n As Long) 
         grp(tc).Add i
     Next i
 
+    ' Build first-name lookup from TeacherDirectory col C
+    Dim firstNameMap As Object: Set firstNameMap = CreateObject("Scripting.Dictionary")
+    firstNameMap.CompareMode = 1
+    Dim td As Worksheet: Set td = ThisWorkbook.Worksheets("TeacherDirectory")
+    Dim tdLast As Long: tdLast = td.Cells(td.Rows.count, 1).End(xlUp).Row
+    Dim r As Long
+    For r = 2 To tdLast
+        Dim codeVal As String: codeVal = UCase$(Trim(CStr(td.Cells(r, 1).Value)))
+        If Len(codeVal) > 0 And Len(td.Cells(r, 3).Value) > 0 Then
+            firstNameMap(codeVal) = Trim(CStr(td.Cells(r, 3).Value))
+        End If
+    Next r
+
     Dim signature As String, yourName As String, reportDate As String
     signature = GetSetting_("EmailSignature")
     yourName = GetSetting_("YourName")
@@ -733,11 +746,18 @@ Private Function CreateOutlookDrafts(ByVal flagged As Variant, ByVal n As Long) 
         Dim toEmail As String: toEmail = CStr(flagged(9, coll(1)))
         If Len(toEmail) = 0 Then GoTo NextTeacher  'no email → skip silently (logged elsewhere)
 
+        Dim firstName As String
+        If firstNameMap.Exists(UCase$(teacherCode)) Then
+            firstName = firstNameMap(UCase$(teacherCode))
+        Else
+            firstName = teacherCode
+        End If
+
         Set olMail = olApp.CreateItem(0)
         With olMail
             .To = toEmail
             .Subject = "Follow-up: Attendance inconsistencies (UA/LC) – " & reportDate & " – " & teacherCode
-            .HTMLBody = BuildEmailHTML(teacherCode, coll, flagged, yourName, signature)
+            .HTMLBody = BuildEmailHTML(teacherCode, firstName, coll, flagged, yourName, signature)
             .Save  ' saves to Drafts
         End With
         draftsCreated = draftsCreated + 1
@@ -747,15 +767,14 @@ NextTeacher:
     CreateOutlookDrafts = draftsCreated
 End Function
 
-Private Function BuildEmailHTML(ByVal teacherCode As String, ByVal coll As Collection, _
-                                 ByVal flagged As Variant, ByVal yourName As String, _
-                                 ByVal signature As String) As String
+Private Function BuildEmailHTML(ByVal teacherCode As String, ByVal teacherFirstName As String, _
+                                 ByVal coll As Collection, ByVal flagged As Variant, _
+                                 ByVal yourName As String, ByVal signature As String) As String
     Dim s As String
     Dim i As Variant, idx As Long
-    Dim openings As String
 
     s = "<div style='font-family:Calibri, Arial, sans-serif; font-size:11pt;'>" & _
-        "<p>Hi " & teacherCode & ",</p>"
+        "<p>Hi " & teacherFirstName & ",</p>"
 
     ' Per-row paragraph (your existing wording)
     For Each i In coll
