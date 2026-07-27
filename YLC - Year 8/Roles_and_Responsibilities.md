@@ -22,6 +22,8 @@ jobs come up in conversation, and update details as they become clearer.
 | Attendance Report | Run attendance report; inform teachers of inconsistencies | Daily | |
 | Incident Report Follow-up | Follow up with Incident Reports | As needed | |
 | Attendance Framework Check | Check attendance framework and follow up | As needed | Frequency unconfirmed — possibly daily |
+| Behaviour Referral Follow-up | Follow up on OneSchool Behaviour Referrals with student and teacher | Daily (as needed) | |
+| Parent Contact | Reply to parent emails/calls (return contact) | Daily (as needed) | |
 
 ---
 
@@ -37,3 +39,4 @@ Jobs mentioned but not yet fully detailed go here until fleshed out.
 
 - 2026-07-27 — Project created; structure set up ready for job list.
 - 2026-07-27 — Added first 6 jobs: Year 8 Assembly, MTSS Meeting, PCL Meeting, Attendance Report, Incident Report Follow-up, Attendance Framework Check.
+- 2026-07-27 — Added Behaviour Referral Follow-up and Parent Contact.
